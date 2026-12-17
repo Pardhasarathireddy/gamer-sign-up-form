@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- displays site properly based on user's device -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Orbitron:wght@400..900&family=Outfit:wght@100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="./assets/images/favicon-32x32.png"
+    />
+
+    <title>Frontend Mentor | Gamer sign-up form</title>
+
+    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
+    <style>
+      .attribution {
+        font-size: 0.6875rem;
+        text-align: center;
+      }
+      .attribution a {
+        color: hsl(228, 45%, 44%);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Brand column starts -->
+
+    <main>
+      <div id="content">
+        <div id="brand_content">
+          <div id="logo_div">
+            <!-- NEONCORE logo -->
+            <img src="./assets/images/logo.svg" alt="NEONCORE" id="logo" />
+          </div>
+          <h1 id="header_line">
+            <span class="hero-mark" aria-hidden="true">//</span> Join the
+            <br />nexus
+          </h1>
+          <div id="base_line">Initialize your NEONCORE identity</div>
+          <hr />
+          <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
+          <div id="readout_tab">
+            <div class="readout">
+              <p>Operator ID</p>
+              <!-- Dynamic: ready count, then "Provisioned" after success -->
+              <p id="ready_count">[0]/5 ready</p>
+            </div>
+            <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
+            <h2 id="callsign_header">Unassigned</h2>
+            <div class="readout">
+              <p>Callsign</p>
+              <span class="divider"></span>
+              <p id="callsign_readout">Pending</p>
+            </div>
+            <div class="readout">
+              <p>Email</p>
+              <span class="divider"></span>
+              <p id="email_readout">Pending</p>
+            </div>
+            <div class="readout">
+              <p>Password</p>
+              <span class="divider"></span>
+              <p id="password_readout">Pending</p>
+            </div>
+            <div class="readout">
+              <p>Confirm</p>
+              <span class="divider"></span>
+              <p id="confirm_password_readout">Pending</p>
+            </div>
+            <div class="readout">
+              <p>Terms</p>
+              <span class="divider"></span>
+              <p id="terms_readout">Required</p>
+            </div>
+
+            <!-- Dynamic: row statuses -->
+            <!-- Pending Required OK Locked -->
+
+            <!-- Dynamic: fault codes shown on a row when its field has an error -->
+            <!-- Missing Too short Too long Bad character Malformed Mismatch -->
+          </div>
+        </div>
+
+        <!-- Brand column ends -->
+
+        <!-- Sign-up form starts -->
+        <div id="sign_up_page">
+          <form id="sign_up_form" novalidate>
+            <div class="form-heading">
+              <h2>New operator</h2>
+              <p>All fields required</p>
+              <!-- Mobile -->
+              <p class="mobile-required">All required</p>
+            </div>
+            <p id="form-error-summary" role="alert" hidden></p>
+            <div class="form-field">
+              <label for="callsign"
+                ><span class="arrow_symbol">></span> Callsign</label
+              >
+              <input
+                type="text"
+                id="callsign"
+                name="callsign"
+                placeholder="e.g. Vortex_07"
+                aria-describedby="callsign_hint callsign_error"
+                required
+              />
+              <p id="callsign_hint">
+                3–20 characters: letters, numbers, _ or -
+              </p>
+              <p id="callsign_error" class="error-message" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="user-email"
+                ><span class="arrow_symbol">></span> Email
+              </label>
+              <input
+                type="email"
+                id="user-email"
+                name="user-email"
+                placeholder="you@example.com"
+                aria-describedby="user-email_error"
+                required
+              />
+              <p id="user-email_error" class="error-message" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="password"
+                ><span class="arrow_symbol">></span> Password</label
+              >
+              <div class="password-control">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  aria-describedby="password_hint password_error"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                  data-password-target="password"
+                >
+                  <img src="./assets/images/icon-eye.svg" alt="" />
+                </button>
+              </div>
+              <div
+                class="password-meter"
+                id="password_meter"
+                role="meter"
+                aria-label="Password strength"
+                aria-valuemin="0"
+                aria-valuemax="4"
+                aria-valuenow="0"
+              >
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="password-strength">
+                <p id="password_hint">At least 8 characters</p>
+                <p id="password_strength_label" aria-live="polite"></p>
+              </div>
+              <p id="password_error" class="error-message" hidden></p>
+            </div>
+            <div class="form-field">
+              <label for="confirm-password"
+                ><span class="arrow_symbol">></span> Confirm password
+              </label>
+              <div class="password-control">
+                <input
+                  type="password"
+                  id="confirm-password"
+                  name="confirm-password"
+                  aria-describedby="confirm-password_error"
+                  required
+                />
+                <button
+                  class="password-toggle"
+                  type="button"
+                  aria-label="Show confirm password"
+                  aria-pressed="false"
+                  data-password-target="confirm-password"
+                >
+                  <img src="./assets/images/icon-eye.svg" alt="" />
+                </button>
+              </div>
+              <p id="confirm-password_error" class="error-message" hidden></p>
+            </div>
+            <div class="form-field terms-field">
+              <input
+                type="checkbox"
+                id="consent"
+                name="consent"
+                aria-describedby="consent_error"
+                required
+              />
+              <label for="consent"
+                >I accept the <a href="#">Terms</a> and
+                <a href="#">Privacy Policy</a>.</label
+              >
+              <p id="consent_error" class="error-message" hidden></p>
+              <!-- <p hidden>Accept the terms to continue</p> -->
+            </div>
+            <button type="submit" id="submit_btn">
+              <span id="submit_label">Initialize account</span>
+            </button>
+
+            <p>Already an operator? <a href="#">Log in</a></p>
+          </form>
+          <section id="success_view" aria-labelledby="success_heading" hidden>
+            <img
+              class="success-icon"
+              src="./assets/images/icon-hex-check.svg"
+              alt=""
+            />
+            <h2 id="success_heading" tabindex="-1">
+              <span class="hero-mark" aria-hidden="true">//</span>
+              Handshake complete
+            </h2>
+            <p>
+              Operator <strong id="success_callsign"></strong> provisioned.
+              Your account is ready.
+            </p>
+            <a class="success-button" href="#">Continue to log in</a>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+    <footer class="attribution">
+      Challenge by
+      <a href="https://www.frontendmentor.io?ref=challenge">Frontend Mentor</a>.
+      Coded by <a href="#">Your Name Here</a>.
+    </footer>
+  </body>
+</html>

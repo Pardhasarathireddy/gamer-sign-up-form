@@ -8,7 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Orbitron:wght@400..900&family=Outfit:wght@100..900&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Orbitron:wght@400..900&display=swap"
       rel="stylesheet"
     />
 
@@ -22,66 +22,67 @@
 
     <title>Frontend Mentor | Gamer sign-up form</title>
 
-    <!-- Feel free to remove these styles or customise in your own stylesheet 👍 -->
-    <style>
-      .attribution {
-        font-size: 0.6875rem;
-        text-align: center;
-      }
-      .attribution a {
-        color: hsl(228, 45%, 44%);
-      }
-    </style>
   </head>
   <body>
     <!-- Brand column starts -->
 
     <main>
-      <div id="content">
-        <div id="brand_content">
+      <div id="content" class="page-layout">
+        <div id="brand_content" class="brand-content">
           <div id="logo_div">
             <!-- NEONCORE logo -->
-            <img src="./assets/images/logo.svg" alt="NEONCORE" id="logo" />
+            <img
+              src="./assets/images/logo.svg"
+              alt="NEONCORE"
+              id="logo"
+              class="brand-logo"
+            />
           </div>
-          <h1 id="header_line">
+          <h1 id="header_line" class="hero-title">
             <span class="hero-mark" aria-hidden="true">//</span> Join the
             <br />nexus
           </h1>
-          <div id="base_line">Initialize your NEONCORE identity</div>
+          <div id="base_line" class="brand-tagline">
+            Initialize your NEONCORE identity
+          </div>
           <hr />
           <!-- Operator ID readout (on tablet and mobile it becomes a one-line strip: Operator ID + callsign) -->
-          <div id="readout_tab">
+          <div id="readout_tab" class="operator-readout">
             <div class="readout">
               <p>Operator ID</p>
               <!-- Dynamic: ready count, then "Provisioned" after success -->
-              <p id="ready_count">[0]/5 ready</p>
+              <p id="ready_count" class="readout-status ready-count">
+                [0]/5 ready
+              </p>
             </div>
             <!-- Dynamic: "Unassigned" until the callsign is valid, then the callsign -->
             <h2 id="callsign_header">Unassigned</h2>
             <div class="readout">
               <p>Callsign</p>
               <span class="divider"></span>
-              <p id="callsign_readout">Pending</p>
+              <p id="callsign_readout" class="readout-status">Pending</p>
             </div>
             <div class="readout">
               <p>Email</p>
               <span class="divider"></span>
-              <p id="email_readout">Pending</p>
+              <p id="email_readout" class="readout-status">Pending</p>
             </div>
             <div class="readout">
               <p>Password</p>
               <span class="divider"></span>
-              <p id="password_readout">Pending</p>
+              <p id="password_readout" class="readout-status">Pending</p>
             </div>
             <div class="readout">
               <p>Confirm</p>
               <span class="divider"></span>
-              <p id="confirm_password_readout">Pending</p>
+              <p id="confirm_password_readout" class="readout-status">
+                Pending
+              </p>
             </div>
             <div class="readout">
               <p>Terms</p>
               <span class="divider"></span>
-              <p id="terms_readout">Required</p>
+              <p id="terms_readout" class="readout-status">Required</p>
             </div>
 
             <!-- Dynamic: row statuses -->
@@ -95,15 +96,20 @@
         <!-- Brand column ends -->
 
         <!-- Sign-up form starts -->
-        <div id="sign_up_page">
-          <form id="sign_up_form" novalidate>
+        <div id="sign_up_page" class="signup-panel">
+          <form id="sign_up_form" class="signup-form" novalidate>
             <div class="form-heading">
               <h2>New operator</h2>
               <p>All fields required</p>
               <!-- Mobile -->
               <p class="mobile-required">All required</p>
             </div>
-            <p id="form-error-summary" role="alert" hidden></p>
+            <p
+              id="form-error-summary"
+              class="form-error-summary"
+              role="alert"
+              hidden
+            ></p>
             <div class="form-field">
               <label for="callsign"
                 ><span class="arrow_symbol">></span> Callsign</label
@@ -143,6 +149,7 @@
                 <input
                   type="password"
                   id="password"
+                  class="password-input"
                   name="password"
                   aria-describedby="password_hint password_error"
                   required
@@ -170,7 +177,11 @@
               </div>
               <div class="password-strength">
                 <p id="password_hint">At least 8 characters</p>
-                <p id="password_strength_label" aria-live="polite"></p>
+                <p
+                  id="password_strength_label"
+                  class="password-strength-label"
+                  aria-live="polite"
+                ></p>
               </div>
               <p id="password_error" class="error-message" hidden></p>
             </div>
@@ -182,6 +193,7 @@
                 <input
                   type="password"
                   id="confirm-password"
+                  class="password-input"
                   name="confirm-password"
                   aria-describedby="confirm-password_error"
                   required
@@ -219,7 +231,12 @@
 
             <p>Already an operator? <a href="#">Log in</a></p>
           </form>
-          <section id="success_view" aria-labelledby="success_heading" hidden>
+          <section
+            id="success_view"
+            class="success-view"
+            aria-labelledby="success_heading"
+            hidden
+          >
             <img
               class="success-icon"
               src="./assets/images/icon-hex-check.svg"
